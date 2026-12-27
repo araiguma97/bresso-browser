@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bresso</title>
+  <meta name="description" content="6つの点を押して点字を入力し、かなと音声で確かめられるアプリ">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a href="https://araiguma97.github.io/bresso.html" target="_blank" rel="noopener">Bressoについて</a>
+  </header>
+  <main>
+    <output id="kana" aria-label="読み取った文字"></output>
+    <div class="pad">
+      <button type="button" class="dot" data-dot="1" aria-pressed="false">1</button>
+      <button type="button" class="dot" data-dot="2" aria-pressed="false">2</button>
+      <button type="button" class="dot" data-dot="3" aria-pressed="false">3</button>
+      <button type="button" class="dot" data-dot="4" aria-pressed="false">4</button>
+      <button type="button" class="dot" data-dot="5" aria-pressed="false">5</button>
+      <button type="button" class="dot" data-dot="6" aria-pressed="false">6</button>
+      <button type="button" id="clear" aria-label="クリア">CL</button>
+      <button type="button" id="speak">Speak</button>
+    </div>
+  </main>
+</body>
+</html>
