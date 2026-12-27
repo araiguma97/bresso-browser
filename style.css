@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+  color: #333333;
+  font-family: Roboto, "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+header {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+}
+
+header a {
+  padding: 14px 16px;
+  color: inherit;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* 文字の表示欄とボタンの高さは、Android版と同じ 1:3 */
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 3fr);
+}
+
+#kana {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 108px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* 「拗音符」のように2文字以上のもの */
+#kana.long {
+  font-size: 72px;
+}
+
+/* 1〜3の点が左の列、4〜6の点が中央の列、CLとSpeakが右の列 */
+.pad {
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: 18px;
+  color: #eeeeee;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dot {
+  font-size: 32px;
+  color: #333333;
+  background: #eeeeee;
+}
+
+.dot[aria-pressed="true"] {
+  color: #eeeeee;
+  background: #333333;
+}
+
+#clear {
+  background: #0000cc;
+}
+
+#clear:active {
+  background: #8888cc;
+}
+
+#speak {
+  grid-row: span 2;
+  background: #cc0000;
+}
+
+#speak:active {
+  background: #cc5555;
+}
+
+:focus-visible {
+  outline: 4px solid #1955a6;
+  outline-offset: -4px;
+}
+
+#clear:focus-visible,
+#speak:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* 横向きのスマートフォンなど、高さの低い画面 */
+@media (max-height: 500px) {
+  #kana,
+  #kana.long {
+    font-size: 56px;
+  }
+}
