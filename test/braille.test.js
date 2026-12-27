@@ -39,7 +39,8 @@ test('数符の後は数字として読む', () => {
   assert.equal(text(NUMBER, cell(1, 4), cell(2), cell(1, 5)), '#3.5');
   assert.equal(text(NUMBER, cell(1), cell(3, 6), cell(1)), '#1-あ');
   assert.equal(text(NUMBER, cell(1), KA, cell(1)), '#1かあ');
-  assert.equal(lastSay(cell(1, 2, 4)), 'エ。数符の後なら6');
+  assert.equal(lastSay(NUMBER, cell(1, 2, 4)), '6');
+  assert.equal(lastSay(cell(1, 2, 4)), 'エ');
 });
 
 test('同じ音の字を区別して伝える', () => {
