@@ -151,8 +151,7 @@ function nameOf(cell) {
 function readSingle(cell) {
   if (KANA.has(cell)) {
     const kana = KANA.get(cell);
-    const digit = DIGITS[cell];
-    return { text: kana, say: sayKana(kana) + (digit ? `。数符の後なら${digit}` : '') };
+    return { text: kana, say: sayKana(kana) };
   }
   return SIGNS[cell] ?? { text: '□', say: '登録のない形です' };
 }
