@@ -1,7 +1,7 @@
 /**
  * 点字辞書。
  * dots は1の点から6の点までを順に並べ、出ている点を1で表す。
- * sound は sounds/ にある録音の名前。今の画面では合成音声を使うため、読み込まない。
+ * sound は sounds/ にある録音の名前。今の画面では使わない。
  */
 export const BRAILLES = [
   { dots: '100000', kana: 'あ', sound: 'a' },

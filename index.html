@@ -13,13 +13,12 @@
 <body>
   <header>
     <button type="button" id="restart">最初から</button>
-    <button type="button" id="open-voice">音声の設定</button>
     <a href="https://araiguma97.github.io/bresso.html" target="_blank" rel="noopener">Bressoについて</a>
   </header>
   <main>
     <div class="result">
       <p id="kana"></p>
-      <p id="message" aria-live="off"></p>
+      <p id="message" aria-live="assertive">点を押して、次へを押すと、読みを答えます</p>
     </div>
     <div class="pad">
       <button type="button" class="dot" data-dot="1" aria-label="1、左上" aria-pressed="false">1</button>
@@ -33,10 +32,5 @@
       <button type="button" id="next">次へ</button>
     </div>
   </main>
-  <dialog id="voice" aria-labelledby="voice-title">
-    <h1 id="voice-title">音声の出し方を選んでください</h1>
-    <button type="button" value="reader">VoiceOverやTalkBackで聞く</button>
-    <button type="button" value="app">Bressoの音声で聞く</button>
-  </dialog>
 </body>
 </html>
