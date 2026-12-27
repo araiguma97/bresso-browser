@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bresso</title>
-  <meta name="description" content="6つの点を押して点字を入力し、かなと音声で確かめられるアプリ">
+  <meta name="description" content="触った点字を入力すると、何の字かを音声で答える点字辞書">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
@@ -12,20 +12,31 @@
 </head>
 <body>
   <header>
+    <button type="button" id="restart">最初から</button>
+    <button type="button" id="open-voice">音声の設定</button>
     <a href="https://araiguma97.github.io/bresso.html" target="_blank" rel="noopener">Bressoについて</a>
   </header>
   <main>
-    <output id="kana" aria-label="読み取った文字"></output>
+    <div class="result">
+      <p id="kana"></p>
+      <p id="message" aria-live="off"></p>
+    </div>
     <div class="pad">
-      <button type="button" class="dot" data-dot="1" aria-pressed="false">1</button>
-      <button type="button" class="dot" data-dot="2" aria-pressed="false">2</button>
-      <button type="button" class="dot" data-dot="3" aria-pressed="false">3</button>
-      <button type="button" class="dot" data-dot="4" aria-pressed="false">4</button>
-      <button type="button" class="dot" data-dot="5" aria-pressed="false">5</button>
-      <button type="button" class="dot" data-dot="6" aria-pressed="false">6</button>
-      <button type="button" id="clear" aria-label="クリア">CL</button>
-      <button type="button" id="speak">Speak</button>
+      <button type="button" class="dot" data-dot="1" aria-label="1、左上" aria-pressed="false">1</button>
+      <button type="button" class="dot" data-dot="2" aria-label="2、左中" aria-pressed="false">2</button>
+      <button type="button" class="dot" data-dot="3" aria-label="3、左下" aria-pressed="false">3</button>
+      <button type="button" class="dot" data-dot="4" aria-label="4、右上" aria-pressed="false">4</button>
+      <button type="button" class="dot" data-dot="5" aria-label="5、右中" aria-pressed="false">5</button>
+      <button type="button" class="dot" data-dot="6" aria-label="6、右下" aria-pressed="false">6</button>
+      <button type="button" id="erase">消す</button>
+      <button type="button" id="similar">似た字</button>
+      <button type="button" id="next">次へ</button>
     </div>
   </main>
+  <dialog id="voice" aria-labelledby="voice-title">
+    <h1 id="voice-title">音声の出し方を選んでください</h1>
+    <button type="button" value="reader">VoiceOverやTalkBackで聞く</button>
+    <button type="button" value="app">Bressoの音声で聞く</button>
+  </dialog>
 </body>
 </html>
