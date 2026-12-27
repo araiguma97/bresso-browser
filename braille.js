@@ -207,10 +207,13 @@ export function readCells(cells) {
   return tokens;
 }
 
+/** 1の点から6の点までの位置。画面のボタンの名前とそろえる */
+const POSITIONS = ['左上', '左中央', '左下', '右上', '右中央', '右下'];
+
 /**
  * 触り間違えやすい字を探す。左右が逆の字を先に、続けて1点だけ違う字を返す。
  * @param {string} cell
- * @return {string[]} 「1の点がなければ、ア」のような案内
+ * @return {string[]} 「左上の点がなければ、ア」のような案内
  */
 export function findSimilar(cell) {
   const guides = [];
@@ -222,7 +225,7 @@ export function findSimilar(cell) {
     const raised = cell[i] === '1';
     const name = nameOf(cell.slice(0, i) + (raised ? '0' : '1') + cell.slice(i + 1));
     if (name) {
-      guides.push(`${i + 1}の点が${raised ? 'なければ' : 'あれば'}、${name}`);
+      guides.push(`${POSITIONS[i]}の点が${raised ? 'なければ' : 'あれば'}、${name}`);
     }
   }
   return guides;

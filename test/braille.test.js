@@ -61,8 +61,8 @@ test('どの形でも、必ず読み上げる言葉がある', () => {
 test('左右が逆の字と、1点違いの字を探す', () => {
   const guides = findSimilar(cell(1, 2, 4));
   assert.equal(guides[0], '左右が逆なら、ル');
-  assert.ok(guides.includes('4の点がなければ、イ'));
-  assert.ok(guides.includes('3の点があれば、ネ'));
+  assert.ok(guides.includes('右上の点がなければ、イ'));
+  assert.ok(guides.includes('左下の点があれば、ネ'));
 });
 
 test('辞書の点の組み合わせは重複しない', () => {

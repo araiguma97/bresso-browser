@@ -104,13 +104,10 @@ button {
 .pad .dot {
   border: 1px solid #767676;
   background: #eeeeee;
-  color: #333333;
-  font-size: 32px;
 }
 
 .pad .dot[aria-pressed="true"] {
   background: #333333;
-  color: #ffffff;
 }
 
 /* 点の番号は左の列が1〜3、右の列が4〜6 */
