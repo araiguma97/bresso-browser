@@ -16,43 +16,71 @@ body {
 header {
   flex: none;
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+}
+
+header button,
+header a {
+  min-height: 48px;
+  padding: 0 12px;
+  background: none;
+  color: inherit;
+  font-size: 15px;
+  text-decoration: underline;
 }
 
 header a {
-  padding: 14px 16px;
-  color: inherit;
-  font-size: 14px;
-  line-height: 20px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
 }
 
-/* 文字の表示欄とボタンの高さは、Android版と同じ 1:3 */
 main {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) minmax(0, 3fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 4fr);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.result p {
+  margin: 0;
 }
 
 #kana {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 108px;
+  flex: none;
+  min-height: 1em;
+  font-size: 72px;
   line-height: 1;
   white-space: nowrap;
 }
 
-/* 「拗音符」のように2文字以上のもの */
 #kana.long {
-  font-size: 72px;
+  font-size: 48px;
 }
 
-/* 1〜3の点が左の列、4〜6の点が中央の列、CLとSpeakが右の列 */
+#message {
+  min-height: 0;
+  max-height: 4.2em;
+  overflow-y: auto;
+  padding: 4px 16px 0;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* 点は実物と同じ2列。左手の親指が届きやすい下の端に「次へ」を置く */
 .pad {
   display: grid;
-  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
-  grid-auto-flow: column;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 3fr)) minmax(0, 2fr) minmax(0, 3fr);
 }
 
 button {
@@ -61,8 +89,6 @@ button {
   border: 0;
   border-radius: 0;
   font: inherit;
-  font-size: 18px;
-  color: #eeeeee;
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
@@ -70,32 +96,47 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-.dot {
-  font-size: 32px;
-  color: #333333;
+.pad button {
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.pad .dot {
+  border: 1px solid #767676;
   background: #eeeeee;
+  color: #333333;
+  font-size: 32px;
 }
 
-.dot[aria-pressed="true"] {
-  color: #eeeeee;
+.pad .dot[aria-pressed="true"] {
   background: #333333;
+  color: #ffffff;
 }
 
-#clear {
+/* 点の番号は左の列が1〜3、右の列が4〜6 */
+[data-dot="1"] { grid-area: 1 / 1; }
+[data-dot="2"] { grid-area: 2 / 1; }
+[data-dot="3"] { grid-area: 3 / 1; }
+[data-dot="4"] { grid-area: 1 / 2; }
+[data-dot="5"] { grid-area: 2 / 2; }
+[data-dot="6"] { grid-area: 3 / 2; }
+
+#erase {
+  background: #b00000;
+}
+
+#similar {
+  background: #00594f;
+}
+
+#next {
+  grid-column: 1 / -1;
   background: #0000cc;
+  font-size: 32px;
 }
 
-#clear:active {
-  background: #8888cc;
-}
-
-#speak {
-  grid-row: span 2;
-  background: #cc0000;
-}
-
-#speak:active {
-  background: #cc5555;
+.pad button:not(.dot):active {
+  filter: brightness(1.5);
 }
 
 :focus-visible {
@@ -103,15 +144,24 @@ button {
   outline-offset: -4px;
 }
 
-#clear:focus-visible,
-#speak:focus-visible {
+.pad button:not(.dot):focus-visible,
+.dot[aria-pressed="true"]:focus-visible {
   outline-color: #ffffff;
 }
 
 /* 横向きのスマートフォンなど、高さの低い画面 */
 @media (max-height: 500px) {
-  #kana,
-  #kana.long {
-    font-size: 56px;
+  main {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
   }
+
+  .pad {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  #erase { grid-area: 1 / 3; margin-right: 50%; }
+  #similar { grid-area: 1 / 3; margin-left: 50%; }
+  #next { grid-area: 2 / 3 / 4 / 4; }
 }
